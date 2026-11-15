@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/_Configuration/">
+    <File Path=".github/workflows/main.yml" />
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Sidekick.Pages.Ui/Sidekick.Pages.Ui.csproj" />
+  <Project Path="Sidekick.Pages/Sidekick.Pages.csproj" />
+</Solution>
