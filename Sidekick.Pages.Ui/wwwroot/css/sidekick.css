@@ -451,6 +451,10 @@
   .aspect-\[968\/768\] {
     aspect-ratio: 968/768;
   }
+  .size-2 {
+    width: calc(var(--spacing) * 2);
+    height: calc(var(--spacing) * 2);
+  }
   .size-3 {
     width: calc(var(--spacing) * 3);
     height: calc(var(--spacing) * 3);
@@ -459,16 +463,13 @@
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
   }
-  .size-8 {
-    width: calc(var(--spacing) * 8);
-    height: calc(var(--spacing) * 8);
-  }
   .size-12 {
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
   }
-  .h-2 {
-    height: calc(var(--spacing) * 2);
+  .size-full {
+    width: 100%;
+    height: 100%;
   }
   .h-5 {
     height: calc(var(--spacing) * 5);
@@ -485,17 +486,14 @@
   .min-h-5 {
     min-height: calc(var(--spacing) * 5);
   }
-  .min-h-8 {
-    min-height: calc(var(--spacing) * 8);
+  .min-h-12 {
+    min-height: calc(var(--spacing) * 12);
   }
   .min-h-\[100vh\] {
     min-height: 100vh;
   }
   .min-h-full {
     min-height: 100%;
-  }
-  .w-2 {
-    width: calc(var(--spacing) * 2);
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
@@ -527,8 +525,8 @@
   .min-w-5 {
     min-width: calc(var(--spacing) * 5);
   }
-  .min-w-8 {
-    min-width: calc(var(--spacing) * 8);
+  .min-w-12 {
+    min-width: calc(var(--spacing) * 12);
   }
   .flex-1 {
     flex: 1;
@@ -692,8 +690,8 @@
   .datatable-wrapper .datatable-table tbody tr.selected {
     background-color: var(--color-neutral-secondary);
   }
-  .fill-current {
-    fill: currentcolor;
+  .fill-white {
+    fill: var(--color-white);
   }
   .object-cover {
     object-fit: cover;

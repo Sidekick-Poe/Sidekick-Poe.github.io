@@ -1,3 +1,4 @@
+@using Blazicons
 @* State Selector at the very top *@
 <div id="installation" class="flex flex-col gap-6">
     <div class="flex flex-col items-center gap-3">
@@ -29,24 +30,25 @@
     <!-- Contextual Downloads based on OS Selection -->
     <div class="flex flex-col items-center gap-3">
         <div class="flex flex-wrap items-center justify-center gap-3">
+            <span class="text-sm font-semibold">Downloads:</span>
             @if (SelectedPlatform == "Windows")
             {
-                <ButtonPrimary Href="@WindowsSetupLink" Target="_blank">
+                <ButtonPrimary Href="@WindowsSetupLink" Target="_blank" Icon="Lucide.Download">
                     Installer
                 </ButtonPrimary>
-                <ButtonSecondary Href="@WindowsPortableLink" Target="_blank">
+                <ButtonSecondary Href="@WindowsPortableLink" Target="_blank" Icon="Lucide.Download">
                     Portable Zip
                 </ButtonSecondary>
-                <ButtonSecondary Href="@WindowsWebLink" Target="_blank">
+                <ButtonSecondary Href="@WindowsWebLink" Target="_blank" Icon="Lucide.Download">
                     Web Browser Version
                 </ButtonSecondary>
             }
             else if (SelectedPlatform == "SteamOS" || SelectedPlatform == "Linux")
             {
-                <ButtonPrimary Href="@LinuxPortableLink" Target="_blank">
+                <ButtonPrimary Href="@LinuxPortableLink" Target="_blank" Icon="Lucide.Download">
                     Linux AppImage
                 </ButtonPrimary>
-                <ButtonSecondary Href="@LinuxWebLink" Target="_blank">
+                <ButtonSecondary Href="@LinuxWebLink" Target="_blank" Icon="Lucide.Download">
                     Web Browser Version
                 </ButtonSecondary>
             }
