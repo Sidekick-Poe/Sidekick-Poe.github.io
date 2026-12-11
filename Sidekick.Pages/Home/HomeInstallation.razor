@@ -1,3 +1,4 @@
+@using Blazicons
 @* State Selector at the very top *@
 <div id="installation" class="flex flex-col gap-6">
     <div class="flex flex-col items-center gap-3">
@@ -29,24 +30,25 @@
     <!-- Contextual Downloads based on OS Selection -->
     <div class="flex flex-col items-center gap-3">
         <div class="flex flex-wrap items-center justify-center gap-3">
+            <span class="text-sm font-semibold">Downloads:</span>
             @if (SelectedPlatform == "Windows")
             {
-                <ButtonPrimary Href="@WindowsSetupLink" Target="_blank">
+                <ButtonPrimary Href="@WindowsSetupLink" Target="_blank" Icon="Lucide.Download">
                     Installer
                 </ButtonPrimary>
-                <ButtonSecondary Href="@WindowsPortableLink" Target="_blank">
+                <ButtonSecondary Href="@WindowsPortableLink" Target="_blank" Icon="Lucide.Download">
                     Portable Zip
                 </ButtonSecondary>
-                <ButtonSecondary Href="@WindowsWebLink" Target="_blank">
+                <ButtonSecondary Href="@WindowsWebLink" Target="_blank" Icon="Lucide.Download">
                     Web Browser Version
                 </ButtonSecondary>
             }
             else if (SelectedPlatform == "SteamOS" || SelectedPlatform == "Linux")
             {
-                <ButtonPrimary Href="@LinuxPortableLink" Target="_blank">
+                <ButtonPrimary Href="@LinuxPortableLink" Target="_blank" Icon="Lucide.Download">
                     Linux AppImage
                 </ButtonPrimary>
-                <ButtonSecondary Href="@LinuxWebLink" Target="_blank">
+                <ButtonSecondary Href="@LinuxWebLink" Target="_blank" Icon="Lucide.Download">
                     Web Browser Version
                 </ButtonSecondary>
             }
@@ -124,113 +126,91 @@
             <div class="flex flex-col gap-4">
                 <div class="flex items-center gap-4">
                     <Heading3>1.</Heading3>
-                    <div class="flex-1">Because Steam OS uses a locked, read-only system partition by default, a few
-                        quick setup steps are required before launching the AppImage.
-                        <span class="font-semibold text-white">Tip:</span>
-                        If you have already set up a terminal password, unlocked read-only mode, or initialized your
-                        keyring in the past, you can skip those steps.
+                    <div class="flex-1">
+                        <span>Download the <a href="@LinuxPortableLink" target="_blank"
+                                              class="text-violet-400 font-bold hover:underline">Linux AppImage</a> and save it to your desktop or an easily accessible folder.</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
                     <Heading3>2.</Heading3>
                     <div class="flex-1">
-                        <span>Enter <strong>Desktop Mode</strong> (Press the Steam button &gt; Power &gt; Switch to Desktop).</span>
+                        <span>Right-click the downloaded <code>Sidekick-linux-x64.AppImage</code> file, go to <strong>Properties → Permissions</strong>, and check <strong>Is Executable</strong>. Double-click the file to launch Sidekick!</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>3.</Heading3>
-                    <div class="flex-1">
-                        <span>Open the <strong>Konsole</strong> terminal app.</span>
+
+                <details class="rounded bg-stone-900 p-4">
+                    <summary class="cursor-pointer font-semibold">Optional troubleshooting: install system packages</summary>
+                    <div class="mt-4 flex flex-col gap-4">
+                        <TextBase class="text-sm text-stone-400">The AppImage is intended to run without installing system packages. Only try these steps if it fails to launch and reports missing dependencies. SteamOS system changes are normally unnecessary.</TextBase>
+                        <div class="flex items-center gap-4">
+                            <Heading3>1.</Heading3>
+                            <div class="flex-1">
+                                <span>Switch to <strong>Desktop Mode</strong> and open the <strong>Konsole</strong> terminal app.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <Heading3>2.</Heading3>
+                            <div class="flex-1">
+                                <span>If you do not already have a sudo password, set one with:</span>
+                                <code class="block bg-stone-800 p-2 mt-1 rounded text-sm font-mono">passwd</code>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <Heading3>3.</Heading3>
+                            <div class="flex-1">
+                                <span>Temporarily disable the read-only file system to install packages:</span>
+                                <code class="block bg-stone-800 p-2 mt-1 rounded text-sm font-mono">sudo steamos-readonly disable</code>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <Heading3>4.</Heading3>
+                            <div class="flex-1">
+                                <span>Initialize and populate the Arch Linux and SteamOS keyrings:</span>
+                                <code class="block bg-stone-800 p-2 mt-1 rounded text-sm font-mono whitespace-pre-line">sudo pacman-key --init
+                                    sudo pacman-key --populate archlinux holo</code>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <Heading3>5.</Heading3>
+                            <div class="flex-1">
+                                <span>Install the packages:</span>
+                                <code class="block bg-stone-800 p-2 mt-1 rounded text-sm font-mono">sudo pacman -S --needed xsel webkit2gtk-4.1</code>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>4.</Heading3>
-                    <div class="flex-1">
-                        <span>Ensure you have an admin (sudo) password set up by running:</span>
-                        <code class="block bg-stone-900 p-2 mt-1 rounded text-sm font-mono">passwd</code>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>5.</Heading3>
-                    <div class="flex-1">
-                        <span>Disable the read-only file system:</span>
-                        <code class="block bg-stone-900 p-2 mt-1 rounded text-sm font-mono">sudo steamos-readonly
-                            disable</code>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>6.</Heading3>
-                    <div class="flex-1">
-                        <span>Initialize the Pacman Keyring:</span>
-                        <code class="block bg-stone-900 p-2 mt-1 rounded text-sm font-mono">sudo pacman-key
-                            --init</code>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>7.</Heading3>
-                    <div class="flex-1">
-                        <span>Populate the Arch Linux and SteamOS (Holo) keyrings to avoid "unknown trust" errors:</span>
-                        <code class="block bg-stone-900 p-2 mt-1 rounded text-sm font-mono">sudo pacman-key --populate archlinux holo</code>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>8.</Heading3>
-                    <div class="flex-1">
-                        <span>Install the required prerequisites:</span>
-                        <code class="block bg-stone-900 p-2 mt-1 rounded text-sm font-mono">sudo pacman -S --needed xsel
-                            webkit2gtk-4.1</code>
-                    </div>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>9.</Heading3>
-                    <span>Download the <a href="@LinuxPortableLink" target="_blank"
-                                          class="text-violet-400 font-bold hover:underline">Linux AppImage</a> and save it to your desktop or an easily accessible folder.</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <Heading3>10.</Heading3>
-                    <div class="flex-1">
-                        <span>Right-click your downloaded <code>Sidekick-linux-stable.AppImage</code> file, go to <strong>Properties → Permissions</strong>, and check <strong>Is Executable</strong>. Double-click the file to launch Sidekick!</span>
-                    </div>
-                </div>
+                </details>
             </div>
         </Card>
     }
     else if (SelectedPlatform == "Linux")
     {
-        <Card Title="Linux Installation & Requirements">
+        <Card Title="Linux Installation">
             <div class="flex flex-col gap-4">
-                <TextBase>Install the required system dependency packages via your distribution's package manager,
-                    make the AppImage executable, and run it.
+                <TextBase>The AppImage is intended to run without installing system packages. Download it, make it executable, and launch it.
                 </TextBase>
 
-                <div class="flex flex-col gap-4">
-                    <div>
-                        <TextBase Class="font-bold block mb-1">Arch-based</TextBase>
-                        <code class="block bg-stone-900 p-2 rounded text-sm font-mono">sudo pacman -S --needed xsel
-                            webkit2gtk-4.1</code>
-                    </div>
-                    <div>
-                        <TextBase Class="font-bold block mb-1">Ubuntu / Debian</TextBase>
-                        <code class="block bg-stone-900 p-2 rounded text-sm font-mono">sudo apt install xsel
-                            libwebkit2gtk-4.1-0</code>
-                    </div>
-                    <div>
-                        <TextBase Class="font-bold block mb-1">Fedora</TextBase>
-                        <code class="block bg-stone-900 p-2 rounded text-sm font-mono">sudo dnf install xsel
-                            webkit2gtk-4.1</code>
-                    </div>
-                </div>
+                <code class="block bg-stone-900 p-2 rounded text-sm font-mono whitespace-pre-line">wget @LinuxPortableLink
+                    chmod +x Sidekick-linux-x64.AppImage
+                    ./Sidekick-linux-x64.AppImage</code>
 
-                <CardDivider/>
-
-                <Heading3 Class="mb-1">Quick Terminal Setup (Alternative)</Heading3>
-                <TextBase class="text-sm text-stone-400">If you prefer downloading and running the AppImage directly
-                    from the command line:
-                </TextBase>
-                <code
-                    class="block bg-stone-900 p-2 rounded text-sm font-mono whitespace-pre-line">wget @LinuxPortableLink
-                    chmod +x Sidekick-linux-stable.AppImage
-                    ./Sidekick-linux-stable.AppImage</code>
+                <details class="rounded bg-stone-900 p-4">
+                    <summary class="cursor-pointer font-semibold">Optional troubleshooting: install system packages</summary>
+                    <div class="mt-4 flex flex-col gap-4">
+                        <TextBase class="text-sm text-stone-400">Only install these packages if the AppImage fails to launch and reports missing dependencies.</TextBase>
+                        <div>
+                            <TextBase Class="font-bold block mb-1">Arch-based</TextBase>
+                            <code class="block bg-stone-800 p-2 rounded text-sm font-mono">sudo pacman -S --needed xsel webkit2gtk-4.1</code>
+                        </div>
+                        <div>
+                            <TextBase Class="font-bold block mb-1">Ubuntu / Debian</TextBase>
+                            <code class="block bg-stone-800 p-2 rounded text-sm font-mono">sudo apt install xsel libwebkit2gtk-4.1-0</code>
+                        </div>
+                        <div>
+                            <TextBase Class="font-bold block mb-1">Fedora</TextBase>
+                            <code class="block bg-stone-800 p-2 rounded text-sm font-mono">sudo dnf install xsel webkit2gtk-4.1</code>
+                        </div>
+                    </div>
+                </details>
             </div>
         </Card>
     }

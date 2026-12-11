@@ -1,9 +1,9 @@
-<span class="relative fill-current inline-block @SizeClass @Class">
-    @((MarkupString)Svg)
+<span class="relative inline-block @GetSizeClass(Size) @Class">
+    <Blazicon Svg="Svg" class="size-full"/>
 
     @if (AddBadge)
     {
-        <span class="absolute top-0 right-0 w-2 h-2 bg-red-700 rounded-full"></span>
+        <span class="absolute top-0 right-0 size-2 bg-red-700 rounded-full"></span>
     }
 </span>
 
@@ -12,7 +12,7 @@
     public bool AddBadge { get; set; }
 
     [Parameter]
-    public required string Svg { get; set; }
+    public required SvgIcon Svg { get; set; }
 
     [Parameter]
     public string Class { get; set; } = "";
@@ -20,7 +20,7 @@
     [Parameter]
     public UiIconSize Size { get; set; } = UiIconSize.Medium;
 
-    private string SizeClass => Size switch
+    public static string GetSizeClass(UiIconSize size) => size switch
     {
         UiIconSize.Small => "size-3 min-w-3 min-h-3",
         UiIconSize.Large => "size-8 min-w-8 min-h-8",
