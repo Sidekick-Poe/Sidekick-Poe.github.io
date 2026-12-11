@@ -1,0 +1,53 @@
+/* _content/Blazicons/Base/BlaziconBase.razor.rz.scp.css */
+svg[blazicon]
+{
+    width: 1em;
+    height: 1em;
+    vertical-align: -.125em;
+}
+/* _content/Blazicons/BlaziconLayers.razor.rz.scp.css */
+span[blazicon-layers]
+{
+    display: inline-block;
+    position: relative;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.125em;
+}
+
+[blazicon-layers] svg[blazicon]
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+/* _content/Blazicons/BlaziconLayersCounter.razor.rz.scp.css */
+span[blazicon-layers-counter]
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    border-radius: .75em;
+    padding: 0 .25em;
+    line-height: 1;
+    transform-origin: top right;
+}
+/* _content/Blazicons/BlaziconLayersText.razor.rz.scp.css */
+span[blazicon-layers-text]
+{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
