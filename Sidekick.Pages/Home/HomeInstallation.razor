@@ -24,6 +24,10 @@
                     class="px-4 py-2 rounded-md text-sm font-medium transition-colors @(SelectedPlatform == "Linux" ? "bg-violet-600 text-white" : "text-stone-400 hover:text-white")">
                 Linux
             </button>
+            <button @onclick='() => SelectPlatform("macOS")'
+                    class="px-4 py-2 rounded-md text-sm font-medium transition-colors @(SelectedPlatform == "macOS" ? "bg-violet-600 text-white" : "text-stone-400 hover:text-white")">
+                macOS
+            </button>
         </div>
     </div>
 
@@ -50,6 +54,15 @@
                 </ButtonPrimary>
                 <ButtonSecondary Href="@LinuxWebLink" Target="_blank" Icon="Lucide.Download">
                     Web Browser Version
+                </ButtonSecondary>
+            }
+            else if (SelectedPlatform == "macOS")
+            {
+                <ButtonPrimary Href="@MacOSArmSetupLink" Target="_blank" Icon="Lucide.Download">
+                    Apple Silicon Installer
+                </ButtonPrimary>
+                <ButtonSecondary Href="@MacOSIntelSetupLink" Target="_blank" Icon="Lucide.Download">
+                    Intel Installer
                 </ButtonSecondary>
             }
         </div>
@@ -214,14 +227,69 @@
             </div>
         </Card>
     }
+    else if (SelectedPlatform == "macOS")
+    {
+        <Card Title="macOS Installation">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-4">
+                    <Heading3>1.</Heading3>
+                    <div class="flex-1">
+                        Download the installer for <a href="@MacOSArmSetupLink" target="_blank"
+                                                      class="text-violet-400 font-bold hover:underline">Apple Silicon</a>
+                        (M1 or newer) or <a href="@MacOSIntelSetupLink" target="_blank"
+                                            class="text-violet-400 font-bold hover:underline">Intel</a>, and open it.
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <Heading3>2.</Heading3>
+                    <div class="flex-1">
+                        macOS blocks the installer, because Sidekick isn’t signed with an Apple developer account. Go to
+                        <strong>System Settings → Privacy & Security</strong>, scroll down and click <strong>Open Anyway</strong>.
+                        Then follow the installer.
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <Heading3>3.</Heading3>
+                    <div class="flex-1">
+                        When Sidekick starts, allow it to control your Mac. It needs this for the hotkeys and to copy the item from
+                        the game. The setting is in <strong>System Settings → Privacy & Security</strong>, under
+                        <strong>Accessibility</strong> or, on newer versions, <strong>System & App Protection Override</strong>.
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <Heading3>4.</Heading3>
+                    <div class="flex-1">
+                        If the hotkeys don’t work after you allow it, quit Sidekick from the <strong>menu bar</strong> and open it
+                        again. Sidekick has no Dock icon.
+                    </div>
+                </div>
+
+                <CardDivider/>
+
+                <Heading3 Class="mb-2">Hotkeys stopped working after an update</Heading3>
+                <TextBase>
+                    Remove Sidekick from the same permission list with the <strong>−</strong> button, allow it again and
+                    restart Sidekick. Turning the switch off and on isn’t enough.
+                </TextBase>
+
+                <Heading3 Class="mb-2">Uninstallation</Heading3>
+                <TextBase>
+                    Quit Sidekick and move it from <strong>Applications</strong> to the Trash. If you want a clean reset,
+                    also delete <strong>~/Library/Application Support/sidekick</strong> to remove saved settings.
+                </TextBase>
+            </div>
+        </Card>
+    }
 </div>
 
 @code {
     private const string WindowsSetupLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-windows-x64-Setup.exe";
     private const string WindowsPortableLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-windows-x64-Portable.zip";
-    private const string WindowsWebLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-windows-web-x64-Setup.zip";
+    private const string WindowsWebLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-windows-web-x64-Setup.exe";
     private const string LinuxPortableLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-linux-x64.AppImage";
     private const string LinuxWebLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-linux-web-x64.AppImage";
+    private const string MacOSArmSetupLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-macos-arm64-Setup.pkg";
+    private const string MacOSIntelSetupLink = "https://github.com/Sidekick-Poe/Sidekick/releases/latest/download/Sidekick-macos-x64-Setup.pkg";
     private const string DiscordLink = "https://discord.gg/R9HyCpV";
 
     private string SelectedPlatform { get; set; } = "Windows";
